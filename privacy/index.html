@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Atreus Technologies’ privacy notice for r3sample."><meta name="theme-color" content="#151412"><title>Privacy Notice — r3sample</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/_astro/index.DG1r3H5Y.css"></head> <body> <header class="border-b border-line"> <nav aria-label="Main navigation" class="mx-auto max-w-3xl px-5 py-3 sm:px-9"> <a class="inline-flex min-h-11 items-center font-bold text-signal hover:underline" href="/">← Back to r3sample</a> </nav> </header> <main class="mx-auto max-w-3xl px-5 py-10 sm:px-9 sm:py-14"> <article class="leading-relaxed wrap-anywhere text-muted [&_h1]:mb-4 [&_h1]:text-4xl [&_h1]:leading-tight [&_h1]:font-bold [&_h1]:text-ink sm:[&_h1]:text-5xl [&_h2]:mt-9 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_p]:my-3 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_strong]:text-ink [&_a]:text-signal [&_a]:underline [&_table]:my-4 [&_table]:w-full [&_table]:text-left [&_table]:text-sm [&_th]:border-b [&_th]:border-line [&_th]:px-2 [&_th]:py-2 [&_th]:text-ink [&_td]:border-b [&_td]:border-line [&_td]:px-2 [&_td]:py-2 [&_td]:align-top"> <h1 id="r3sample-privacy-notice">r3sample PRIVACY NOTICE</h1>
+<p>Effective date: 1 December 2026</p>
+<p>This notice is the full account of what r3sample sends and what we do with
+it. Section 10 of the licence agreement (<code>LICENSE</code>) is a summary of this
+notice; where the two differ, this notice is the one that is kept current.</p>
+<h2 id="1-who-we-are">1. Who we are</h2>
+<p>Atreus Technologies Pty Ltd, trading as Atreus Technologies (“we”, “us”). We
+are the controller of the data described here.</p>
+<ul>
+<li>Contact: <a href="mailto:contact@r3sample.com">contact@r3sample.com</a>, <a href="https://atreus-technologies.com">https://atreus-technologies.com</a></li>
+</ul>
+<p>This notice covers r3sample: the VST 3 plug-in, the CLAP plug-in and the
+standalone application, on every operating system we release it for, plus our
+licence server and our website.</p>
+<h2 id="2-your-email-address">2. Your email address</h2>
+<p>The first time you run the software in demo mode, before you activate
+anything, it asks for your email address.</p>
+<ul>
+<li><strong>It is required.</strong> The software produces no audio in demo mode until you
+enter an address. You don’t have to buy anything to use demo mode, but you
+do have to give us an address, so this is not a choice we leave open to you.</li>
+<li><strong>What it is for.</strong> It is the one identifier that connects you to your
+data. Everything else we hold is pseudonymous (a machine hash can’t be
+reversed back to your computer), so without an email address we would not
+be able to find your data if you asked us for a copy or asked us to delete
+it. That is the reason we ask for it this early, and the reason it is
+required.</li>
+<li><strong>Where it is stored.</strong> With your licensing records and with the diagnostic
+records described in section 4.</li>
+<li><strong>You can change it.</strong> It is shown in the licence section of Settings, and
+you can change it there at any time, including when you activate a licence.</li>
+<li><strong>We don’t market to you with it.</strong> We use it to identify your data, to
+send you your licence key when you buy, and to answer you when you contact
+us. We don’t send marketing, and we don’t give it to anyone for theirs.</li>
+<li><strong>We don’t verify it.</strong> At this stage we don’t check that the address is
+real or that it is yours. An address that isn’t yours makes your data
+harder for us to find later (section 9).</li>
+</ul>
+<h2 id="3-what-the-software-sends-when-it-checks-your-licence">3. What the software sends when it checks your licence</h2>
+<p>The software contacts our licence server to activate, refresh a licence,
+start a trial or deactivate. Each of those requests sends:</p>
+<ul>
+<li>your licence key (a trial sends none);</li>
+<li>your email address (section 2);</li>
+<li>a machine hash: a salted, product-specific hash of your operating system’s
+machine identifier. It can’t be reversed back to that identifier, and
+because the salt is specific to our product it can’t be matched against any
+other vendor’s identifier for the same computer;</li>
+<li>the machine name you choose, which defaults to a generic name such as
+“Mac computer” and is never your computer’s network name;</li>
+<li>the software version, and your operating system family and processor
+architecture.</li>
+</ul>
+<p>Our server also receives your IP address, as every web server does. We use it
+for rate limiting and it appears in request logs.</p>
+<p>Requests go over HTTPS. Offline activation sends nothing over the network: you
+carry a request file to our website yourself, and it contains the same items.</p>
+<h2 id="4-what-the-software-sends-for-diagnostics">4. What the software sends for diagnostics</h2>
+<p>The software also sends diagnostic data, using OpenTelemetry, in two tiers.</p>
+<p><strong>Errors, anywhere in the software.</strong> When something fails, the software sends
+an error report: what kind of error it was, where in the software it happened,
+the software version, your operating system, and the identifiers below. It
+does not report what you are doing in your DAW.</p>
+<p><strong>Detailed traces, licensing only.</strong> Every licensing request is traced in
+full, on both the software’s side and the server’s side, joined by a single
+trace identifier. There is no sampling: every licensing request is recorded.
+Nothing outside the licensing path is traced this way.</p>
+<p>The events we record are: activation, the first start on a new computer, a
+seat move to another computer, a trial starting or ending, a licence lapsing
+into demo mode, a demo expiry, and errors. Diagnostic records carry your
+email address (section 2) so that we can find them when you ask.</p>
+<p><strong>This starts in demo mode, before you activate anything.</strong> If you never buy a
+licence and never activate, the software still sends error reports, and still
+traces the licensing requests it makes, such as starting a trial or a
+failed activation. Those records carry the email address you had to enter, the
+machine hash, the raw machine identifier, the software version and your
+operating system. The email you entered is what lets us connect these records
+to you, so that you can ask to see or delete them.</p>
+<p><strong>Identifiers for your computer.</strong> Diagnostic records also carry:</p>
+<ul>
+<li>the machine hash described in section 3;</li>
+<li>the <strong>raw machine identifier</strong> your operating system reports — on macOS the
+hardware platform UUID, on Windows the machine GUID, on Linux the machine
+id, read through <code>machine_uid</code>. It is a single stable identifier for that
+computer. The licence server itself only ever gets the hash; the raw
+identifier is collected as diagnostic data.</li>
+</ul>
+<p>That is all we collect about your hardware: one identifier, the same one the
+machine hash is computed from. We don’t collect any other hardware detail, and
+we don’t break that identifier into parts. We collect it for licensing
+diagnostics only. We don’t use it to build a profile of you, and we don’t
+correlate it with anything outside licensing.</p>
+<p><strong>Why we collect it.</strong> Licensing is the part of the software that can lock you
+out of what you paid for. We record this so that when it fails we can see what
+actually happened and fix it, and so that support can tell why a licence
+stopped being valid on a computer, such as a hardware change rather than a
+different computer altogether. It is not behavioural tracking, it is not used
+to build a picture of how you make music, and it is not anti-piracy
+surveillance.</p>
+<h2 id="5-what-we-never-collect">5. What we never collect</h2>
+<p>We do not collect, and the software does not send:</p>
+<ul>
+<li>your audio, in any form;</li>
+<li>your projects, DAW sessions, presets you make, or anything about them;</li>
+<li>sample names, track names, file names or file paths;</li>
+<li>your real name, or your computer’s user name or network name (hostname);</li>
+<li>your computer’s MAC address;</li>
+<li>your precise location.</li>
+</ul>
+<p>We do not sell your data or share it for anyone’s advertising. We do no
+profiling and make no automated decisions that have a legal or similarly
+significant effect on you. Revoking a licence after a refund or a chargeback
+is a decision we take ourselves, not one a machine takes for us.</p>
+<h2 id="6-why-we-are-allowed-to-process-it">6. Why we are allowed to process it</h2>
+<p>Where the GDPR applies to you:</p>
+<ul>
+<li><strong>Licensing data (sections 2 and 3): performance of a contract</strong>,
+Art. 6(1)(b). We can’t give you the licence you bought without checking it,
+and the software can’t check it without sending these items.</li>
+<li><strong>Diagnostic data (section 4): legitimate interests</strong>, Art. 6(1)(f). Our
+interest is keeping licensing working, diagnosing failures that lock paying
+customers out, and supporting people when it goes wrong. We have weighed
+this against your interests: the data describes our software and your
+licence rather than your work, and it is limited to errors and the
+licensing path.</li>
+<li><strong>Your email address before you buy.</strong> In demo mode there is no contract
+yet, so for the email address we rely on legitimate interests
+(Art. 6(1)(f)): being able to identify your data so that you can get a copy
+of it or have it deleted.</li>
+</ul>
+<p>You have a right to object to anything we do on the basis of legitimate
+interests (see section 9).</p>
+<h2 id="7-how-long-we-keep-it">7. How long we keep it</h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request logs, including IP addresses</td>
+<td>30 days</td>
+</tr>
+<tr>
+<td>An activation you have released</td>
+<td>Deleted 30 days after it is released</td>
+</tr>
+<tr>
+<td>Your account and licence records</td>
+<td>Until you ask us to delete them, except for records we must keep for tax and accounting, which Australian law requires us to keep for 5 years</td>
+</tr>
+<tr>
+<td>Diagnostic data (section 4)</td>
+<td>90 days</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-who-else-sees-it">8. Who else sees it</h2>
+<p>We use these providers, who process data on our behalf or, where noted, as
+controllers in their own right:</p>
+<ul>
+<li><strong>Stripe</strong> — payments. Stripe handles your payment details as a controller
+under its own privacy policy; we never see your card number.</li>
+<li><strong>Google Workspace</strong> — email, including delivering your licence key.</li>
+<li><strong>Oracle Cloud Infrastructure</strong> — hosting for our licence server and
+website.</li>
+<li><strong>Datadog</strong> — storing and querying the diagnostic data in section 4.</li>
+</ul>
+<p>Apart from these, we disclose data only when the law requires it, or to a
+buyer if the product is ever sold, under this notice.</p>
+<p>These providers may process data outside the country you live in, so your
+data may be transferred internationally. We handle these transfers under
+Australian Privacy Principle 8, relying on the data-protection terms in our
+agreements with these providers.</p>
+<h2 id="9-your-rights-and-how-to-use-them">9. Your rights, and how to use them</h2>
+<p>Everything here is handled by email. There is no portal and no self-service
+screen in the software.</p>
+<p><strong>How to make a request.</strong> Email <a href="mailto:contact@r3sample.com">contact@r3sample.com</a>, say which
+of the rights below you are using, and include:</p>
+<ul>
+<li>the <strong>email address</strong> you entered in the software, and</li>
+<li>your <strong>licence key</strong> if you have bought one, and</li>
+<li>the <strong>machine name</strong> of the computer concerned (the name shown in the
+software’s licence settings), if your request is about one computer.</li>
+</ul>
+<p>Send as many of these as you have. Once you have bought a licence, the licence
+key is the reliable identifier: it is ours, it is unique, and it is tied to
+your purchase. The email address is how we find a demo user’s data, but we
+don’t verify it, so if the address entered in the software was not yours, or
+was mistyped, we may not be able to find your data from it at all. The machine
+hash can’t be reversed back to your computer, so it is no help on its own.
+If we can’t identify you from what you send, we will say so and ask for more;
+we are not obliged to collect extra data just to identify you.</p>
+<p><strong>How long we take.</strong> 30 days from when we have enough
+to identify your data. If a request is complex we will tell you, and why,
+within that time.</p>
+<p><strong>What you can ask for.</strong></p>
+<ul>
+<li><strong>Access</strong> — a copy of the data we hold about you, and what we do with it.</li>
+<li><strong>Rectification</strong> — correcting anything wrong. In practice that is your
+email address, which you can also change yourself in Settings, or your
+machine name; a machine hash is derived, not typed, so it can’t be
+corrected by hand.</li>
+<li><strong>Erasure</strong> — deleting your data. Deleting your account and licence records
+may end your licence, in which case the software would run in demo mode on
+every computer afterwards and we may not be able to restore it; we will tell
+you what a deletion would cost you before we do it. Records we are required
+by law to keep, such as records kept for tax or accounting, are kept.</li>
+<li><strong>Portability</strong> — the data you gave us (your email address, your account
+details and your licence) in a machine-readable file.</li>
+<li><strong>Restriction</strong> — asking us to hold the data but stop using it, for example
+while we check something you say is wrong.</li>
+<li><strong>Objection (Art. 21 GDPR)</strong> — objecting to anything we do on the basis of
+legitimate interests. That is the diagnostic data in section 4.</li>
+</ul>
+<p><strong>If you object to the diagnostic data.</strong> Email us, with your licence key,
+email address or machine name, saying you object under Art. 21. We will stop
+collecting diagnostic data for that computer and delete the diagnostic data we
+already hold for it. What stays is the licensing data in sections 2 and 3: we
+need that under the contract to keep your licence working, so an objection to
+diagnostics doesn’t affect it. Expect that failures in the software will be
+harder for us to diagnose for you afterwards.</p>
+<p><strong>There is no opt-out switch at this stage.</strong> The software has no setting that
+turns diagnostics off, and no setting can turn off the licensing requests in
+section 3, because the software can’t check your licence without them. Until
+there is a switch, email is how an objection is handled.</p>
+<p><strong>Complaints.</strong> If you think we have got this wrong, tell us first at
+<a href="mailto:contact@r3sample.com">contact@r3sample.com</a>, but you can complain to a data protection
+supervisory authority at any time, without asking us. In the EU or UK, that is
+the authority where you live, where you work, or where the problem happened.
+For us, it is the Office of the Australian Information Commissioner (OAIC).</p>
+<p>Using any of these rights is free, and we will not treat you differently for
+it.</p>
+<h2 id="10-changes-to-this-notice">10. Changes to this notice</h2>
+<p>A new version of the software may come with an updated notice, and we may
+update this notice on our website. If we change it in a way that matters, we
+will say so on the website and in the release notes.</p>
+<h2 id="11-law-and-contact">11. Law and contact</h2>
+<p>This notice is governed by the laws of New South Wales, Australia.</p>
+<p>Questions, or any of the requests in section 9: <a href="mailto:contact@r3sample.com">contact@r3sample.com</a>.</p> </article> </main> </body></html>
